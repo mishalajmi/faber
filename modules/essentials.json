@@ -35,6 +35,61 @@
         "brew": ["pkg-config"]
       },
       "dependencies": []
+    },
+    {
+      "id": "essentials.eza",
+      "name": "eza",
+      "description": "Modern file listing utility",
+      "type": "package",
+      "packages": {
+        "apt": ["eza"],
+        "brew": ["eza"]
+      },
+      "dependencies": []
+    },
+    {
+      "id": "essentials.bat",
+      "name": "bat",
+      "description": "Syntax-highlighted file viewer",
+      "type": "package",
+      "packages": {
+        "apt": ["bat"],
+        "brew": ["bat"]
+      },
+      "dependencies": []
+    },
+    {
+      "id": "essentials.fzf",
+      "name": "fzf",
+      "description": "Interactive fuzzy finder",
+      "type": "package",
+      "packages": {
+        "apt": ["fzf"],
+        "brew": ["fzf"]
+      },
+      "dependencies": []
+    },
+    {
+      "id": "essentials.zoxide",
+      "name": "zoxide",
+      "description": "Intelligent directory navigation",
+      "type": "package",
+      "packages": {
+        "apt": ["zoxide"],
+        "brew": ["zoxide"]
+      },
+      "dependencies": []
+    },
+    {
+      "id": "essentials.btop",
+      "name": "btop",
+      "description": "Interactive system resource monitor",
+      "type": "package",
+      "packages": {
+        "apt": ["btop"],
+        "brew": ["btop"]
+      },
+      "dependencies": []
     }
   ]
 }

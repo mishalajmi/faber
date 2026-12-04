@@ -5,6 +5,11 @@
   "components": [
     "essentials.ripgrep",
     "essentials.fd",
-    "essentials.build-tools"
+    "essentials.build-tools",
+    "essentials.eza",
+    "essentials.bat",
+    "essentials.fzf",
+    "essentials.zoxide",
+    "essentials.btop"
   ]
 }
