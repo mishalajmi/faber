@@ -1,0 +1,40 @@
+{
+  "id": "essentials",
+  "name": "Essential Utilities",
+  "description": "Foundational workstation utilities",
+  "components": [
+    {
+      "id": "essentials.ripgrep",
+      "name": "ripgrep",
+      "description": "Fast recursive text search",
+      "type": "package",
+      "packages": {
+        "apt": ["ripgrep"],
+        "brew": ["ripgrep"]
+      },
+      "dependencies": []
+    },
+    {
+      "id": "essentials.fd",
+      "name": "fd",
+      "description": "Fast file and directory search",
+      "type": "package",
+      "packages": {
+        "apt": ["fd-find"],
+        "brew": ["fd"]
+      },
+      "dependencies": []
+    },
+    {
+      "id": "essentials.build-tools",
+      "name": "Build Tools",
+      "description": "Foundational compilation tools",
+      "type": "package",
+      "packages": {
+        "apt": ["build-essential", "pkg-config"],
+        "brew": ["pkg-config"]
+      },
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "development",
+  "name": "Development",
+  "description": "Software development workstation",
+  "components": [
+    "essentials.ripgrep",
+    "essentials.fd",
+    "essentials.build-tools"
+  ]
+}

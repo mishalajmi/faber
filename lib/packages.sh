@@ -2,19 +2,46 @@
 
 package_installed() {
     local package="$1"
+    local status
+    local installed
+    local name
+    local rc
 
     case "$PACKAGE_MANAGER" in
         apt)
-            [[ "$(dpkg-query -W \
+            if status="$(dpkg-query -W \
                 -f='${db:Status-Status}' \
-                "$package" 2>/dev/null)" == "installed" ]]
+                "$package" 2>/dev/null)"; then
+
+                [[ "$status" == "installed" ]]
+            else
+                rc=$?
+
+                if (( rc == 1 )); then
+                    return 1
+                fi
+
+                log_error "Failed to inspect package: $package"
+                return 2
+            fi
             ;;
         brew)
-            [[ -n "$(brew list --formula --versions \
-                "$package" 2>/dev/null)" ]]
+            installed="$(brew list --formula)" || {
+                log_error "Failed to inspect Homebrew packages"
+                return 2
+            }
+
+            while IFS= read -r name; do
+                if [[ "$name" == "$package" ]]; then
+                    return 0
+                fi
+            done <<< "$installed"
+
+            return 1
             ;;
         *)
-            return 1
+            log_error "Unsupported package manager: $PACKAGE_MANAGER"
+            return 2
             ;;
     esac
 }
@@ -22,15 +49,22 @@ package_installed() {
 install_packages() {
     local package
     local -a missing=()
+    local rc
 
     for package in "$@"; do
-        if package_installed "$package"; then
-            log_info "$package is already installed"
-        else
-            missing+=("$package")
-        fi
-    done
+      if package_installed "$package"; then
+         log_info "$package is already installed"
+      else
+        rc=$?
 
+        if (( rc == 1 )); then
+            missing+=("$package")
+        else
+            return "$rc"
+        fi
+      fi
+    done
+    
     if (( ${#missing[@]} == 0 )); then
         return 0
     fi

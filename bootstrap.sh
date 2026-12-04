@@ -58,7 +58,7 @@ bootstrap_linux() {
     log_info "Installing Linux prerequisites"
 
     sudo apt-get update
-    sudo apt-get install bash curl ca-certificates git
+    sudo apt-get install bash curl ca-certificates git jq
 
     GUM_VERSION="0.17.0"
 
@@ -91,7 +91,7 @@ bootstrap_macos() {
         fi
     fi
 
-    brew install bash gum git
+    brew install bash gum git jq
 
     BASH_BIN="$(brew --prefix bash)/bin/bash"
 }
@@ -115,7 +115,7 @@ main() {
     "$BASH_BIN" -c '(( BASH_VERSINFO[0] >= 5 ))' ||
         fail "Faber requires Bash 5 or newer"
 
-    for dependency in git gum; do
+    for dependency in git gum jq; do
         has_command "$dependency" ||
             fail "Missing dependency: $dependency"
     done
